@@ -88,7 +88,7 @@ function ClientOrbit() {
       {list.map((client, i) => (
         <span key={client.name} className="cl-orbit-item" style={v({ "--a": `${(360 / list.length) * i}deg` })}>
           <span className="cl-orbit-logo">
-            <Image src={client.logo} alt="" sizes="5rem" loading="eager" className="cl-orbit-img" />
+            <Image src={client.logo} alt="" sizes="5rem" className="cl-orbit-img" />
           </span>
         </span>
       ))}

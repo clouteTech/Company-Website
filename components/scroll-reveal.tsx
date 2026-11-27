@@ -66,6 +66,10 @@ export function ScrollReveal() {
       const all = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
       const chosen = new Set(all);
       const fold = window.innerHeight;
+
+      // Pass 1 (reads only): decide which elements animate. Doing every layout/style read before any animation is
+      // created avoids the forced reflow a read-after-write on each element would cause.
+      const picked: { el: HTMLElement; kind: string; delay: number }[] = [];
       for (const el of all) {
         if (seen.has(el) || el.closest(SKIP)) continue;
         // Only the outermost match animates; its contents ride along.
@@ -101,17 +105,25 @@ export function ScrollReveal() {
           else if (index === row - 1 && row > 2) kind = "right";
           else kind = ["up", "zoom", "flip"][index % 3];
         }
+        picked.push({ el, kind, delay: Math.min(index, 6) * 80 });
+      }
 
-        // Hold the element invisible until it scrolls in; cancelling this animation reveals it.
+      // Pass 2 (writes only): hold each element invisible until it scrolls in; cancelling the animation reveals it.
+      for (const { el, kind, delay } of picked) {
         const hold = el.animate({ opacity: 0 }, { duration: 1, fill: "both" });
-        pending.set(el, { hold, kind, delay: Math.min(index, 6) * 80 });
+        pending.set(el, { hold, kind, delay });
         io.observe(el);
       }
     };
 
     // Wait for the route's content (and any lazy sections) to be laid out, then pick up late arrivals too.
     let later = 0;
-    const first = window.setTimeout(tag, 60);
+    // Tagging touches every heading, paragraph and card, so it waits for an idle moment instead of competing
+    // with the first paint and hydration.
+    const first = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(tag, { timeout: 1500 });
+      else tag();
+    }, 60);
     const mutations = new MutationObserver(() => {
       window.clearTimeout(later);
       later = window.setTimeout(tag, 120);
