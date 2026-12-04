@@ -39,8 +39,8 @@ const motes = Array.from({ length: 18 }, (_, i) => ({
 // Benefit chips that pop up around the laptop one after another (positions in photo pixels).
 const chips = [
   { x: 905, y: 175, text: copy.laptopShowcase.chip0 },
-  { x: 560, y: 330, text: copy.laptopShowcase.chip1 },
-  { x: 520, y: 455, text: copy.laptopShowcase.chip2 },
+  { x: 470, y: 330, text: copy.laptopShowcase.chip1 },
+  { x: 440, y: 455, text: copy.laptopShowcase.chip2 },
   { x: 1000, y: 735, text: copy.laptopShowcase.chip3 },
 ];
 // Steam wisps rising from the coffee cup.
@@ -159,7 +159,7 @@ export function LaptopShowcase({ className = "" }: { className?: string }) {
           {chips.map((chip, i) => (
             <g key={chip.text} transform={`translate(${chip.x} ${chip.y})`}>
               <g className="lps-chip" style={{ "--c": i } as CSSProperties}>
-                <rect x="-16" y="-34" width="250" height="68" rx="34" fill="#fff" fillOpacity="0.94" />
+                <rect x="-16" y="-34" width={54 + 16 + chip.text.length * 16 + 10} height="68" rx="34" fill="#fff" fillOpacity="0.94" />
                 <circle cx="22" cy="0" r="19" fill="#1e5fdb" />
                 <path d="M13 1 l7 7 l12 -14" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
                 <text x="54" y="9" fontSize="26" fontWeight="700" fill="#0b1b3a" className="font-display">

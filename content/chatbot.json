@@ -150,7 +150,7 @@
       "i6_questions_i2_label": "Start"
     },
     "detailFields": {
-      "i0_prompt": "What is your name?",
+      "i0_prompt": "May I know your name, please?",
       "i0_label": "Name",
       "i1_prompt": "What is your company name? (Optional)",
       "i1_label": "Company",
@@ -533,8 +533,8 @@
       "zh120_x": "推荐问题"
     },
     "enquiry": {
-      "en01_what_is_your_name": "What is your name?",
-      "ta02_x": "உங்கள் பெயர் என்ன?",
+      "en01_what_is_your_name": "May I know your name, please?",
+      "ta02_x": "தயவுசெய்து உங்களுடைய பெயரை உள்ளிடுங்கள்.",
       "hi03_x": "आपका नाम क्या है?",
       "zh04_x": "请问您的姓名？",
       "en05_which_company_are_you": "Which company are you from? (Optional)",

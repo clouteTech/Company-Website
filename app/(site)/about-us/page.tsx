@@ -47,7 +47,6 @@ import recruitmentCms from "@/content/recruitment.json";
 import companyImage from "@/public/images/company.jpg";
 import anand from "@/public/images/leaders/anand-pattanshettar.png";
 import govindraj from "@/public/images/leaders/govindraj-krishnamurthy.png";
-import nagarajan from "@/public/images/leaders/nagarajan-srinivasan.png";
 import navin from "@/public/images/leaders/navin-kawal.png";
 import premkumar from "@/public/images/leaders/premkumar-gunasekaran.png";
 import sampathkumaran from "@/public/images/leaders/sampathkumaran.png";
@@ -171,15 +170,6 @@ const leaders = [
     bio: [
       cms.aboutUs.leaders.i3_bio_i0,
       cms.aboutUs.leaders.i3_bio_i1,
-    ],
-  },
-  {
-    name: cms.aboutUs.leaders.i4_name,
-    role: cms.aboutUs.leaders.i4_role,
-    image: nagarajan,
-    bio: [
-      cms.aboutUs.leaders.i4_bio_i0,
-      cms.aboutUs.leaders.i4_bio_i1,
     ],
   },
   {

@@ -359,6 +359,7 @@ export default function HomePage() {
             alt={cms.site.HomePage.alt01_cloute_technologies_it_team}
             fill
             preload
+            fetchPriority="high"
             quality={75}
             sizes="100vw"
             placeholder="blur"

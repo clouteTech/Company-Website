@@ -650,27 +650,74 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Logo: a light sweeps across the cloud every few seconds (masked to  */
-/* the cloud's shape), and the cloud floats gently when motion is ok.  */
+/* Logo: the cloud's circuit traces draw themselves, then light runs  */
+/* up them while the ring nodes and data pixels blink in turn.        */
 /* ------------------------------------------------------------------ */
 .logo-mark {
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
   transition:
     scale 400ms var(--ease-premium),
     rotate 500ms var(--ease-premium);
 }
 
-.logo-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.85) 50%, transparent 70%);
-  translate: -130% 0;
-  animation: logo-shine 4.5s var(--ease-smooth) infinite;
+.lc-trace {
+  stroke-dasharray: 1;
+  animation: lc-draw 900ms var(--ease-premium) calc(300ms + var(--i) * 110ms) backwards;
+}
+
+.lc-pulse {
+  stroke-dasharray: 0.3 2;
+  stroke-dashoffset: 0.3;
+  animation: lc-run 2.8s linear calc(1.6s + var(--i) * 0.35s) infinite;
+}
+
+.lc-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    lc-pop 500ms var(--ease-premium) calc(900ms + var(--i) * 110ms) backwards,
+    lc-glow 2.8s ease-in-out calc(2.4s + var(--i) * 0.35s) infinite;
+}
+
+.lc-pixel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lc-blink 2.4s ease-in-out calc(var(--i) * 0.3s) infinite;
+}
+
+@keyframes lc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes lc-run {
+  to {
+    stroke-dashoffset: -1.7;
+  }
+}
+
+@keyframes lc-pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes lc-glow {
+  0%,
+  30%,
+  100% {
+    fill: #006eff;
+  }
+  12% {
+    fill: #58d8ff;
+  }
+}
+
+@keyframes lc-blink {
+  50% {
+    opacity: 0.25;
+    scale: 0.6;
+  }
 }
 
 .logo {
@@ -701,6 +748,16 @@ a:hover > .logo .logo-mark {
 @media (prefers-reduced-motion: reduce) {
   .logo-mark {
     animation: logo-float 9s var(--ease-smooth) infinite;
+  }
+
+  .lc-trace,
+  .lc-node,
+  .lc-pixel {
+    animation: none;
+  }
+
+  .lc-pulse {
+    display: none;
   }
 
   .logo-word {
@@ -1525,17 +1582,6 @@ a:hover > .logo .logo-mark {
 @keyframes fade-out {
   to {
     opacity: 0;
-  }
-}
-
-@keyframes logo-shine {
-  0%,
-  55% {
-    translate: -130% 0;
-  }
-  85%,
-  100% {
-    translate: 130% 0;
   }
 }
 
