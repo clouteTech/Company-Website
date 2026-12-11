@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     alternates: { canonical: `/blogs/${post.slug}` },
     openGraph: {
       type: "article",
-      siteName: "Cloute Technologies",
+      siteName: "Cloute Technologies Pvt Ltd",
       locale: "en_IN",
       url: `/blogs/${post.slug}`,
       title: post.title,

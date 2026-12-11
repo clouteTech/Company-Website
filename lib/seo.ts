@@ -46,7 +46,9 @@ export const websiteJsonLd = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: company.name,
+  // Site name Google shows above the URL in search results.
+  name: "Cloute Technologies Pvt Ltd",
+  alternateName: [company.name, "Cloute"],
   inLanguage: "en-IN",
   publisher: { "@id": ORG_ID },
 };

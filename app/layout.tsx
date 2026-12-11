@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    siteName: "Cloute Technologies",
+    siteName: "Cloute Technologies Pvt Ltd",
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image", site: "@ClouteTech" },
