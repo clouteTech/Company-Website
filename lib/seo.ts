@@ -4,6 +4,8 @@ import { company, socials } from "@/lib/site";
 export const SITE_URL = "https://cloute.co.in";
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+/** The name search engines and link previews should show for the site. */
+export const SITE_NAME = "Cloute Technologies Pvt Ltd";
 
 /** The PIN code is read from the address in content/common.json so the two never drift apart. */
 const postalCode = company.address.match(/\b(\d{6})\b/)?.[1];
@@ -11,7 +13,8 @@ const postalCode = company.address.match(/\b(\d{6})\b/)?.[1];
 export const organizationJsonLd = {
   "@type": "Organization",
   "@id": ORG_ID,
-  name: company.name,
+  name: SITE_NAME,
+  alternateName: company.name,
   legalName: company.legalName,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/images/cloute-logo.png`,
@@ -46,7 +49,8 @@ export const websiteJsonLd = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: company.name,
+  name: SITE_NAME,
+  alternateName: company.name,
   inLanguage: "en-IN",
   publisher: { "@id": ORG_ID },
 };

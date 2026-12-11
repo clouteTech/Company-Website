@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
-import { organizationJsonLd, SITE_URL, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, SITE_NAME, SITE_URL, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   // Every page sets its own full title (already ending in the brand name), so no "%s | Brand" template is used.
   title: "Networking Company in India | Cloute Technologies",
   description,
-  applicationName: "Cloute Technologies",
+  applicationName: SITE_NAME,
   keywords: [
     "IT solutions company in Bangalore",
     "networking company in India",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    siteName: "Cloute Technologies",
+    siteName: SITE_NAME,
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image", site: "@ClouteTech" },

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import { SITE_NAME } from "@/lib/seo";
 import { getService, type ServiceSlug } from "@/lib/services";
 import { company, serviceLinks, socials } from "@/lib/site";
 
@@ -26,7 +27,7 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
     alternates: { canonical: `/${slug}` },
     openGraph: {
       type: "website",
-      siteName: "Cloute Technologies",
+      siteName: SITE_NAME,
       locale: "en_IN",
       images: [{ url: "/opengraph-image.jpg", width: 1280, height: 719, alt: "Cloute Technologies – IT solutions company in Bengaluru, India" }],
       url: `/${slug}`,

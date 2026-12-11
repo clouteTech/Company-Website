@@ -68,6 +68,7 @@ import { HeroFx } from "@/components/hero-fx";
 import { ServiceCube } from "@/components/service-cube";
 import { ServiceSlider } from "@/components/service-slider";
 import { homeFaqs } from "@/lib/faqs";
+import { SITE_NAME } from "@/lib/seo";
 import { company, serviceLinks } from "@/lib/site";
 import blueprint from "@/public/images/blueprint.jpg";
 import clientMeeting from "@/public/images/client-meeting.jpg";
@@ -87,7 +88,7 @@ import cms from "@/content/homepage.json";
 
 export const metadata: Metadata = {
   ...cms.site.metadata,
-  openGraph: { ...cms.site.metadata.openGraph, type: "website", siteName: "Cloute Technologies",
+  openGraph: { ...cms.site.metadata.openGraph, type: "website", siteName: SITE_NAME,
     locale: "en_IN",
     images: [{ url: "/opengraph-image.jpg", width: 1280, height: 719, alt: "Cloute Technologies – IT solutions company in Bengaluru, India" }],
   },

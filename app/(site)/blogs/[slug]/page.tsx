@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogShare } from "@/components/blog-share";
 import { CtaBand, PageHero, stagger } from "@/components/sections";
 import { SocialIcon } from "@/components/social-icon";
-import { breadcrumbJsonLd, ORG_ID, SITE_URL } from "@/lib/seo";
+import { breadcrumbJsonLd, ORG_ID, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { company, serviceLinks, socials } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import copy from "@/content/blogs.json";
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     alternates: { canonical: `/blogs/${post.slug}` },
     openGraph: {
       type: "article",
-      siteName: "Cloute Technologies",
+      siteName: SITE_NAME,
       locale: "en_IN",
       url: `/blogs/${post.slug}`,
       title: post.title,
