@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.*.*", "172.23.0.1", "*.airoapp.ai"],
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   cacheComponents: true,
   partialPrefetching: true,

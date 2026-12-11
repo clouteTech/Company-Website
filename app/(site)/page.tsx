@@ -359,7 +359,8 @@ export default function HomePage() {
             alt={cms.site.HomePage.alt01_cloute_technologies_it_team}
             fill
             preload
-            quality={85}
+            fetchPriority="high"
+            quality={75}
             sizes="100vw"
             placeholder="blur"
             className="hero-media object-cover"
@@ -380,7 +381,7 @@ export default function HomePage() {
 
         <div className="shell hero-fade flex flex-1 flex-col items-center pt-28 sm:pt-36 lg:pt-40">
           <h1 className="text-hero relative mt-6 max-w-5xl">
-            <TypeText text={cms.site.HomePage.text02_best_it_software_and} highlight={["Software", "Hardware"]} flourish />
+            <TypeText text={cms.site.HomePage.text02_best_it_software_and} highlight={["Software", "Hardware"]} flourish delay={200} speed={40} />
           </h1>
           <p
             className="hero-in mt-6 max-w-2xl text-[clamp(1.0625rem,1rem+0.4vw,1.25rem)] leading-snug font-medium text-white/90"
@@ -549,7 +550,7 @@ export default function HomePage() {
                   alt={service.alt}
                   fill
                   sizes="100vw"
-                  quality={85}
+                  quality={75}
                   placeholder="blur"
                   className={`slide-media -z-20 object-cover ${"position" in service ? service.position : "object-center"}`}
                 />

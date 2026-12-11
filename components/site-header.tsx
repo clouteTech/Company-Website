@@ -200,7 +200,7 @@ export function SiteHeader() {
           className="shell flex h-16 items-center justify-between gap-6 xl:grid xl:h-[4.5rem] xl:grid-cols-[auto_minmax(0,1fr)_auto]"
         >
           <Link href="/" className="shrink-0 justify-self-start rounded-md">
-            <Logo tone={dark ? "white" : "color"} preload />
+            <Logo tone={dark ? "white" : "color"} />
           </Link>
 
           <ul

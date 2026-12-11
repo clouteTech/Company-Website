@@ -39,7 +39,8 @@ export function BackgroundVideo({ src, largeSrc, mobileSrc, poster, lazy = false
     // Start fetching a little before the video scrolls into view.
     const loader = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setNear(true);
+        // Non-lazy videos are in view from the start; their download is scheduled below, after the page has loaded.
+        if (entry.isIntersecting && lazy) setNear(true);
       },
       { rootMargin: "400px 0px" },
     );
@@ -52,10 +53,24 @@ export function BackgroundVideo({ src, largeSrc, mobileSrc, poster, lazy = false
     player.observe(video);
 
     // A video that is not lazy still waits for the page to finish loading, so its download never competes with
-    // the first paint (the poster shows meanwhile).
+    // the first paint (the poster shows meanwhile). The (multi-megabyte) file then waits for the first touch, scroll or key press, or a few
+    // seconds of idle time (longer on phones); with Data Saver on it is never fetched.
     let idle = 0;
+    const cleanups: Array<() => void> = [];
     const start = () => {
-      idle = window.setTimeout(() => setNear(true), 300);
+      const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (connection?.saveData) return;
+      const phone = window.matchMedia("(max-width: 767px)").matches;
+      const go = () => {
+        window.clearTimeout(idle);
+        cleanups.forEach((fn) => fn());
+        setNear(true);
+      };
+      for (const type of ["pointerdown", "touchstart", "scroll", "keydown"]) {
+        window.addEventListener(type, go, { once: true, passive: true });
+        cleanups.push(() => window.removeEventListener(type, go));
+      }
+      idle = window.setTimeout(go, phone ? 6000 : 3000);
     };
     if (!lazy) {
       if (document.readyState === "complete") start();
@@ -63,6 +78,7 @@ export function BackgroundVideo({ src, largeSrc, mobileSrc, poster, lazy = false
     }
     return () => {
       window.clearTimeout(idle);
+      cleanups.forEach((fn) => fn());
       window.removeEventListener("load", start);
       loader.disconnect();
       player.disconnect();
