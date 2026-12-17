@@ -20350,3 +20350,18 @@ body {
 @media (max-width: 1200px) {
   .hc-slot { margin-left: 0; }
 }
+
+/* Hero orbit on phones: a rounder, taller circle so cards sit apart, with names that fit. */
+@media (max-width: 639px) {
+  .hc { --s: clamp(4.6rem, 22vw, 6rem); --ry: calc(var(--s) * 1.5); }
+  .hc-card { padding: 0.15rem; }
+  .hc-card b { font-size: max(0.6875rem, calc(var(--s) * 0.13)); letter-spacing: -0.01em; }
+}
+/* Tablets held upright. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hc { --s: 7.25rem; --ry: calc(var(--s) * 1.15); }
+}
+/* Tablets held sideways and small laptops. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hc { --s: 6rem; --ry: calc(var(--s) * 1.2); }
+}

@@ -399,7 +399,7 @@ export default function HomePage() {
           <p className="sr-only">{cms.site.HomePage.text04_cloute_technologies_is_a}</p>
           <div className="hero-in flex w-full flex-col items-center gap-8 lg:relative lg:w-auto lg:items-end" style={stagger(6)}>
             <HeroActions
-              className="hero-ctas"
+              className="hero-ctas lg:max-xl:grid-cols-[15rem]!"
               primary={{ label: cms.site.HomePage.label05_get_a_quote, href: "/contact" }}
               secondary={{ label: cms.site.HomePage.label06_explore_our_solutions, href: "#services" }}
             />
