@@ -88,7 +88,7 @@ function ClientOrbit() {
       {list.map((client, i) => (
         <span key={client.name} className="cl-orbit-item" style={v({ "--a": `${(360 / list.length) * i}deg` })}>
           <span className="cl-orbit-logo">
-            <Image src={client.logo} alt="" sizes="5rem" className="cl-orbit-img" />
+            <Image src={client.logo} alt={`${client.name} logo`} aria-hidden="true" sizes="5rem" className="cl-orbit-img" />
           </span>
         </span>
       ))}
@@ -102,7 +102,7 @@ function ClientOrbit() {
       <span className="cl-orbit-core">
         <span className="cl-orbit-pulse" />
         <span className="cl-orbit-pulse" style={v({ "--d": "1.3s" })} />
-        <Image src={logoMark} alt="" sizes="5rem" className="relative h-auto w-[62%]" />
+        <Image src={logoMark} alt="Cloute Technologies logo" aria-hidden="true" sizes="5rem" className="relative h-auto w-[62%]" />
       </span>
     </div>
   );

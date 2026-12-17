@@ -53,8 +53,8 @@ function Modules() {
     <div className="ba-modules">
       {[0, 1, 2, 3].map((i) => (
         <span key={i} className="ba-tile" style={v({ "--i": i })}>
-          <b />
-          <b />
+          <i />
+          <i />
         </span>
       ))}
     </div>

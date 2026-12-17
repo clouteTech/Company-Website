@@ -1,7 +1,7 @@
 // Single source for the canonical site URL and the sitewide structured data (Organization + WebSite).
 import { company, socials } from "@/lib/site";
 
-export const SITE_URL = "https://cloute.co.in";
+export const SITE_URL = "https://www.cloute.co.in";
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 /** The name search engines and link previews should show for the site. */

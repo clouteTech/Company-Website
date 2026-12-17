@@ -21,13 +21,18 @@ export function generateStaticParams(): Params[] {
   return copy.posts.map((post) => ({ slug: post.slug }));
 }
 
+/** Search results cut snippets at about 155 characters; end on a whole word. */
+const snippet = (text: string) => (text.length <= 155 ? text : `${text.slice(0, 154).replace(/\s+\S*$/, "")}…`);
+/** The brand is added only when the whole title still fits in a search result. */
+const pageTitle = (title: string) => (`${title} | ${SITE_NAME}`.length <= 65 ? `${title} | ${SITE_NAME}` : title);
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const post = copy.posts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Cloute Technologies`,
-    description: post.excerpt,
+    title: pageTitle(post.title),
+    description: snippet(post.excerpt),
     alternates: { canonical: `/blogs/${post.slug}` },
     openGraph: {
       type: "article",

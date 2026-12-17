@@ -51,7 +51,7 @@ export function HoverImages({ images, interval = 1100, style, alt, ...rest }: Ho
         <Image
           key={image.src}
           src={image}
-          alt={i === 0 ? alt : ""}
+          alt={alt}
           loading={i === 0 ? undefined : "lazy"}
           aria-hidden={i === 0 ? undefined : true}
           style={{ ...style, opacity: i === active ? 1 : 0, transition: "opacity 600ms ease-in-out" }}

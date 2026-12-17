@@ -126,7 +126,7 @@ export function ReviewFlow({ reviews, labels }: { reviews: Review[]; labels: Lab
               <p className="grf-text">{active ? <Words text={review.text} /> : review.text}</p>
               {review.reply ? (
                 <p className="grf-reply">
-                  <b>{labels.ownerReply}</b>
+                  <span className="grf-reply-label font-bold">{labels.ownerReply}</span>
                   {review.reply}
                 </p>
               ) : null}

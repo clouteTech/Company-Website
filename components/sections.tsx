@@ -53,6 +53,7 @@ export function SplitText({ text, offset = 0 }: { text: string; offset?: number 
           </Fragment>
         ))}
       </span>
+      {" "}
       <span className="split-plain">{text}</span>
     </>
   );
@@ -115,6 +116,7 @@ export function TypeText({
         ))}
         {flourish ? <span className="type-underline" /> : null}
       </span>
+      {" "}
       <span className="split-plain">{text}</span>
     </>
   );
@@ -229,7 +231,7 @@ export function PageHero({
       <div className="hero-drift absolute inset-0 -z-20">
         <RotatingImage
           images={fullBleed ? withVariants(image) : [image]}
-          alt={fullBleed ? imageAlt : ""}
+          alt={imageAlt}
           fill
           preload
           quality={fullBleed ? 85 : 75}
@@ -743,7 +745,7 @@ export function CtaBand({ title, text, id, image, primary, secondary = { label: 
       className="on-dark relative isolate grid min-h-[clamp(28rem,70svh,40rem)] place-items-center overflow-clip bg-navy text-center text-white"
     >
       {image ? (
-        <RotatingImage images={withVariants(image)} alt="" fill sizes="100vw" placeholder="blur" className="panel-media -z-20 object-cover" />
+        <RotatingImage images={withVariants(image)} alt={title} aria-hidden="true" fill sizes="100vw" placeholder="blur" className="panel-media -z-20 object-cover" />
       ) : (
         <div aria-hidden="true" className="aurora" />
       )}

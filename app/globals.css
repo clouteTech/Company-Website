@@ -15887,7 +15887,7 @@ body {
   box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
-.grf-reply b {
+.grf-reply .grf-reply-label {
   display: block;
   margin-bottom: 0.1rem;
   font-size: 0.65rem;
@@ -16219,27 +16219,27 @@ body {
   transform: translateY(-1.2rem) scale(0.6) rotate(-8deg);
 }
 
-.ba-tile b {
+.ba-tile i {
   display: block;
   height: 0.3rem;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.5);
 }
 
-.ba-tile b:first-child {
+.ba-tile i:first-child {
   width: 55%;
   background: var(--color-accent);
 }
 
-.ba-tile:nth-child(2) b:first-child {
+.ba-tile:nth-child(2) i:first-child {
   background: #fbbf24;
 }
 
-.ba-tile:nth-child(3) b:first-child {
+.ba-tile:nth-child(3) i:first-child {
   background: #34d399;
 }
 
-.ba-tile:nth-child(4) b:first-child {
+.ba-tile:nth-child(4) i:first-child {
   background: var(--color-iris);
 }
 
@@ -20080,4 +20080,273 @@ body {
   90% {
     rotate: 16deg;
   }
+}
+
+/* Hero orbit of the services (components/hero-carousel.tsx). --s is the card width; everything follows it.
+   Each card sits at angle --a on an ellipse (a circle seen at a tilt): lower is nearer, so bigger and on top. */
+@property --hc-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.hc {
+  --s: clamp(4rem, 18vw, 5.75rem);
+  --ry: calc(var(--s) * 1.2);
+  container-type: inline-size;
+  position: relative;
+  height: calc(var(--ry) * 2 + var(--s));
+}
+.hc-ring {
+  --rx: min(calc(var(--s) * 2.9), calc(50cqw - var(--s) * 0.58));
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+/* The path the cards travel. */
+.hc-ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--rx) * 2);
+  height: calc(var(--ry) * 2);
+  translate: -50% -50%;
+  border: 2px solid rgb(96 165 250 / 0.55);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(56 189 248 / 0.28), transparent);
+  box-shadow: 0 0 26px rgb(56 189 248 / 0.35), inset 0 0 26px rgb(56 189 248 / 0.25);
+}
+.hc-card {
+  --a: calc(var(--hc-turn) + var(--i) * 360deg / var(--n));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: calc(var(--s) * 1.18);
+  height: calc(var(--s) * 0.96);
+  margin: calc(var(--s) * -0.48) 0 0 calc(var(--s) * -0.59);
+  padding: 0.3rem;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--c) 75%, transparent);
+  border-radius: 24%;
+  background: linear-gradient(160deg, rgb(27 42 85 / 0.95), rgb(12 21 48 / 0.97));
+  box-shadow: 0 0 22px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  z-index: calc(100 + sin(var(--a)) * 100);
+  translate: calc(cos(var(--a)) * var(--rx)) calc(sin(var(--a)) * var(--ry));
+  scale: calc(0.88 + sin(var(--a)) * 0.16);
+}
+.hc-card:hover,
+.hc-card:focus-visible {
+  border-color: var(--c);
+  box-shadow: 0 0 36px var(--c);
+}
+.hc-card b {
+  max-width: 100%;
+  font-size: max(0.625rem, calc(var(--s) * 0.135));
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.9);
+  text-align: center;
+  color: #fff;
+}
+.hc svg {
+  flex: none;
+  width: 40%;
+  height: 38%;
+  filter: drop-shadow(0 0 6px var(--c));
+  overflow: visible;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hc svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hc .hc-w {
+  stroke: #fff;
+}
+.hc .hc-grow,
+.hc .hc-lid {
+  transform-origin: bottom;
+}
+.hc-draw {
+  stroke-dasharray: 60;
+}
+.hc-flow {
+  stroke-dasharray: 4 6;
+}
+
+/* Always moving, like the service cube further down: many Windows PCs have "Animation effects" off, which would
+   otherwise freeze it. Pointing at or focusing a card pauses the orbit. */
+.hc-ring { animation: hc-turn 24s linear infinite; }
+.hc-blink { animation: hc-blink 1.2s steps(1) infinite; }
+.hc-draw { animation: hc-draw 2.4s ease infinite; }
+.hc-grow { animation: hc-grow 1.8s ease-in-out infinite alternate; }
+.hc-spin { animation: hc-spin 5s linear infinite; }
+.hc-rspin { animation: hc-spin 3.5s linear infinite reverse; }
+.hc-float { animation: hc-float 1.8s ease-in-out infinite alternate; }
+.hc-up { animation: hc-up 1.4s ease-in infinite; }
+.hc-pulse { animation: hc-pulse 1.4s ease-in-out infinite; }
+.hc-flow { animation: hc-flow 0.8s linear infinite; }
+.hc-lid { animation: hc-lid 3.2s ease-in-out infinite; }
+.hc-d1 { animation-delay: 0.3s; }
+.hc-d2 { animation-delay: 0.6s; }
+.hc-d3 { animation-delay: 0.9s; }
+.hc:has(.hc-card:hover) .hc-ring,
+.hc:focus-within .hc-ring {
+  animation-play-state: paused;
+}
+
+/* Cards: a glossy colour wash, a passing shine, and a slow 3D sway that differs from card to card. */
+.hc-card {
+  border-bottom-width: 5px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c) 38%, transparent), transparent 70%),
+    linear-gradient(160deg, rgb(24 38 80), rgb(8 15 34));
+  animation: hc-sway 5s ease-in-out calc(var(--i) * -0.55s) infinite alternate;
+}
+.hc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.35) 50%, transparent 60%) 200% 0 / 260% 100% no-repeat;
+  animation: hc-shine 4s ease-in-out calc(var(--i) * 0.45s) infinite;
+  pointer-events: none;
+}
+.hc-comet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: -0.375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 4px #38bdf8, 0 0 28px 10px rgb(167 139 250 / 0.7);
+  translate: calc(cos(var(--hc-turn) * -4) * var(--rx)) calc(sin(var(--hc-turn) * -4) * var(--ry));
+}
+.hc-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--rx) * 2);
+  height: calc(var(--ry) * 2);
+  translate: -50% -50%;
+  border: 2px solid rgb(94 234 212 / 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hc-ripple 3.6s ease-out infinite;
+}
+.hc-ripple-2 {
+  animation-delay: 1.8s;
+}
+@keyframes hc-sway {
+  from { transform: perspective(600px) rotateY(-16deg) rotateX(6deg) translateY(-3px); }
+  to { transform: perspective(600px) rotateY(16deg) rotateX(-4deg) translateY(4px); }
+}
+@keyframes hc-shine { 0%, 55% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+@keyframes hc-ripple { 0% { scale: 0.25; opacity: 0.9; } 100% { scale: 1.12; opacity: 0; } }
+/* Circles in the middle: drawn flat, then tipped back so each can spin on the same plane as the orbit. */
+.hc-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--rx) * 1.5);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotateX(68deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.hc-circle,
+.hc-heart {
+  position: absolute;
+  border-radius: 50%;
+}
+/* The dot riding on each circle. */
+.hc-circle::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px currentColor;
+}
+.hc-circle-1 {
+  inset: 0;
+  border: 2px dashed rgb(56 189 248 / 0.8);
+  color: #38bdf8;
+  animation: hc-spin 14s linear infinite;
+}
+.hc-circle-2 {
+  inset: 9%;
+  border: 4px solid transparent;
+  border-top-color: #a78bfa;
+  border-bottom-color: #a78bfa;
+  color: #a78bfa;
+  animation: hc-spin 5s linear infinite reverse;
+}
+.hc-circle-3 {
+  inset: 18%;
+  border: 2px dotted rgb(94 234 212 / 0.95);
+  color: #5eead4;
+  animation: hc-spin 9s linear infinite;
+}
+.hc-circle-4 {
+  inset: 27%;
+  border: 3px solid transparent;
+  border-left-color: #22d3ee;
+  border-right-color: #22d3ee;
+  color: #22d3ee;
+  animation: hc-spin 3.5s linear infinite reverse;
+}
+.hc-circle-5 {
+  inset: 36%;
+  border: 2px solid rgb(59 130 246 / 0.95);
+  color: #3b82f6;
+  box-shadow: 0 0 18px rgb(59 130 246 / 0.7), inset 0 0 18px rgb(59 130 246 / 0.7);
+  animation: hc-spin 2.6s linear infinite, hc-breathe 2.4s ease-in-out infinite alternate;
+}
+.hc-heart {
+  inset: 44%;
+  background: radial-gradient(closest-side, #fff, #2563eb 55%, transparent);
+  box-shadow: 0 0 30px 10px rgb(37 99 235 / 0.7);
+  animation: hc-breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes hc-breathe { from { scale: 0.85; } to { scale: 1.12; } }
+@keyframes hc-turn { to { --hc-turn: 360deg; } }
+@keyframes hc-blink { 50% { opacity: 0.15; } }
+@keyframes hc-draw { 0% { stroke-dashoffset: 60; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes hc-grow { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes hc-spin { to { transform: rotate(360deg); } }
+@keyframes hc-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+@keyframes hc-up { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+@keyframes hc-pulse { 50% { transform: scale(1.35); opacity: 0.4; } }
+@keyframes hc-flow { to { stroke-dashoffset: -20; } }
+@keyframes hc-lid { 0% { transform: scaleY(0.08); } 30%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0.08); } }
+
+/* Short desktop screens: smaller cards so the whole ring stays in the first view. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hc { --s: 4.5rem; --ry: calc(var(--s) * 1.1); }
+}
+
+@media (min-width: 1024px) and (max-width: 1500px) and (min-height: 761px) {
+  .hc { --s: 5.25rem; }
+}
+
+/* Desktop: let the orbit reach into the empty left margin, as far as the screen allows. */
+@media (min-width: 1024px) {
+  .hc-slot { margin-left: max(-14rem, calc((75rem - 100vw) / 2)); }
+}
+@media (max-width: 1200px) {
+  .hc-slot { margin-left: 0; }
 }

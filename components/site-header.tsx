@@ -279,7 +279,8 @@ export function SiteHeader() {
                           <span className="relative block aspect-[16/9] overflow-clip rounded-xl bg-paper-2">
                             <HoverImages
                               images={menuImages[service.href] ?? withVariants(service.image)}
-                              alt=""
+                              alt={service.label}
+                              aria-hidden="true"
                               fill
                               sizes="(min-width: 1280px) 240px, 18vw"
                               className="object-cover transition-transform duration-700 ease-(--ease-premium) group-hover:scale-[1.06]"
@@ -446,7 +447,7 @@ export function SiteHeader() {
                         className="flex min-h-14 items-center gap-3.5 rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-paper aria-[current=page]:bg-paper"
                       >
                         <span className="relative h-10 w-16 shrink-0 overflow-clip rounded-md bg-paper-2">
-                          <Image src={service.image} alt="" fill sizes="4rem" className="object-cover" />
+                          <Image src={service.image} alt={service.label} aria-hidden="true" fill sizes="4rem" className="object-cover" />
                         </span>
                         <span className="flex-1">{service.label}</span>
                         <ChevronRight className="size-4 shrink-0 text-muted" aria-hidden="true" />

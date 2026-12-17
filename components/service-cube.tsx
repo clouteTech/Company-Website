@@ -165,7 +165,7 @@ export function ServiceCube() {
                   aria-hidden={front ? undefined : true}
                   className={`sc-face sc-side-${side}`}
                 >
-                  <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 300px, 220px" className="sc-img" />
+                  <Image src={service.image} alt={service.label} aria-hidden="true" fill sizes="(min-width: 1024px) 300px, 220px" className="sc-img" />
                   <span aria-hidden="true" className="sc-shade" />
                   <span aria-hidden="true" className="sc-holo" />
                   <span className="sc-face-icon">
@@ -177,7 +177,7 @@ export function ServiceCube() {
             })}
             {["top", "bottom"].map((cap) => (
               <span key={cap} aria-hidden="true" className={`sc-face sc-cap sc-${cap}`}>
-                <Image src={logoMark} alt="" sizes="6rem" className="sc-cap-logo" />
+                <Image src={logoMark} alt="Cloute Technologies logo" sizes="6rem" className="sc-cap-logo" />
               </span>
             ))}
           </div>

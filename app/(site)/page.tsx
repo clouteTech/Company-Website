@@ -64,6 +64,7 @@ import { NumFill } from "@/components/num-fill";
 import { BuildArt } from "@/components/build-art";
 import { ChaosBoard } from "@/components/chaos-board";
 import { Seen } from "@/components/seen";
+import { HeroCarousel } from "@/components/hero-carousel";
 import { HeroFx } from "@/components/hero-fx";
 import { ServiceCube } from "@/components/service-cube";
 import { ServiceSlider } from "@/components/service-slider";
@@ -380,7 +381,7 @@ export default function HomePage() {
         />
         <HeroFx />
 
-        <div className="shell hero-fade flex flex-1 flex-col items-center pt-28 sm:pt-36 lg:pt-40">
+        <div className="shell hero-fade flex flex-1 flex-col items-center pt-28 sm:pt-36 lg:pt-28">
           <h1 className="text-hero relative mt-6 max-w-5xl">
             <TypeText text={cms.site.HomePage.text02_best_it_software_and} highlight={["Software", "Hardware"]} flourish delay={200} speed={40} />
           </h1>
@@ -390,9 +391,13 @@ export default function HomePage() {
           >{cms.site.HomePage.text03_one_partner_for_the}</p>
         </div>
 
-        <div className="shell flex flex-col items-center gap-9 pt-16 pb-10 sm:pb-14 lg:flex-row lg:items-end lg:justify-between lg:text-left">
-          <p className="text-lead hero-in max-w-2xl text-justify hyphens-auto text-white/75 lg:max-w-xl" style={stagger(5)}>{cms.site.HomePage.text04_cloute_technologies_is_a}</p>
-          <div className="hero-in flex w-full flex-col items-center gap-8 lg:w-auto lg:items-end" style={stagger(6)}>
+        <div className="shell flex flex-col items-center gap-9 pt-4 pb-10 sm:pb-14 lg:flex-row lg:items-center lg:justify-between">
+          <div className="hero-in hc-slot w-full min-w-0 lg:flex-1" style={stagger(5)}>
+            <HeroCarousel services={services} />
+          </div>
+          {/* Kept for search engines and screen readers. */}
+          <p className="sr-only">{cms.site.HomePage.text04_cloute_technologies_is_a}</p>
+          <div className="hero-in flex w-full flex-col items-center gap-8 lg:relative lg:w-auto lg:items-end" style={stagger(6)}>
             <HeroActions
               className="hero-ctas"
               primary={{ label: cms.site.HomePage.label05_get_a_quote, href: "/contact" }}
@@ -401,7 +406,7 @@ export default function HomePage() {
             <a
               href="#about"
               aria-label={cms.site.HomePage.arialabel07_scroll_to_about_cloute}
-              className="hidden size-10 place-items-center rounded-full text-white/70 ring-1 ring-white/20 transition-colors hover:text-white hover:ring-white/50 sm:grid"
+              className="hidden size-10 place-items-center rounded-full text-white/70 ring-1 ring-white/20 transition-colors hover:text-white hover:ring-white/50 sm:grid lg:absolute lg:top-full lg:right-0 lg:mt-5"
             >
               <ChevronDown className="scroll-cue size-5" aria-hidden="true" />
             </a>
@@ -846,7 +851,8 @@ export default function HomePage() {
         <section className="on-dark section-y relative isolate overflow-clip bg-abyss text-white">
           <Image
             src={globalNetwork}
-            alt=""
+            alt={cms.site.HomePage.alt28b_global_network}
+            aria-hidden="true"
             fill
             sizes="100vw"
             placeholder="blur"
@@ -964,7 +970,7 @@ export default function HomePage() {
                 </a>
               </ContactItem>
               <ContactItem icon={Globe} label={cms.site.HomePage.label73_website}>
-                <a href="https://cloute.co.in/" className="link-underline hover:text-brand">{cms.site.HomePage.text74_https_cloute_co_in}</a>
+                <a href="https://www.cloute.co.in/" className="link-underline hover:text-brand">{cms.site.HomePage.text74_https_cloute_co_in}</a>
               </ContactItem>
             </address>
           </div>

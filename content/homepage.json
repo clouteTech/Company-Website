@@ -59,13 +59,13 @@
   },
   "site": {
     "metadata": {
-      "title": "Cloute Technologies Pvt Ltd | IT Solutions Company in Bangalore",
+      "title": "Cloute Technologies Pvt Ltd | IT Solutions Company, Bangalore",
       "description": "Cloute Technologies is an India IT solutions company supplying business laptops, servers and networking gear, plus custom software, cloud and IT support.",
       "alternates": {
         "canonical": "/"
       },
       "openGraph": {
-        "title": "Cloute Technologies Pvt Ltd | IT Solutions Company in Bangalore",
+        "title": "Cloute Technologies Pvt Ltd | IT Solutions Company, Bangalore",
         "description": "Cloute Technologies is an India IT solutions company supplying business laptops, servers and networking gear, plus custom software, cloud and IT support.",
         "url": "/"
       }
@@ -183,6 +183,7 @@
       "i3_text": "We remain available for troubleshooting, upkeep and future upgrades."
     },
     "HomePage": {
+      "alt28b_global_network": "Global network connections",
       "alt01_cloute_technologies_it_team": "Cloute Technologies IT team working on network and software systems",
       "text02_best_it_software_and": "Best IT Software and Hardware Solutions",
       "text03_one_partner_for_the": "One Partner for the Technology Your Teams Use and the Software Your Business Runs On",
@@ -192,7 +193,7 @@
       "arialabel07_scroll_to_about_cloute": "Scroll to About Cloute Technologies",
       "text08_about_cloute_technologies": "About Cloute Technologies",
       "text09_a_bangalore_it_solutions": "An Indian IT Solutions Company for Hardware, Software and Infrastructure",
-      "text10_cloute_technologies_private_limited": "Cloute Technologies Private Limited is an IT solutions company based in HSR Layout, Bengaluru. We work with startups, growing SMEs, corporate offices and large enterprises that need dependable technology without managing five different vendors.",
+      "text10_cloute_technologies_private_limited": "Cloute Technologies Private Limited is an IT solutions company based in HSR Layout, Bengaluru (Bangalore). We work with startups, growing SMEs, corporate offices and large enterprises that need dependable technology without managing five different vendors.",
       "text11_on_the_hardware_side": "On the hardware side, we supply business laptops, desktops, servers, storage, printers, workstations and networking equipment from established brands. On the software side, we develop custom applications, web platforms, dashboards and workflow automation. Around both, we provide networking and infrastructure services, IT support, managed IT, cybersecurity, cloud solutions, software licensing and IT recruitment.",
       "text12_having_these_capabilities_together": "Having these capabilities together means one team understands your full environment. The laptop you buy, the network it connects to, the firewall that protects it and the application your staff use on it are planned as a single system, not as separate purchases.",
       "text13_our_approach_is_simple": "Our approach is simple: understand the requirement, recommend what fits your budget and growth plans, deliver it properly and stay available afterwards.",

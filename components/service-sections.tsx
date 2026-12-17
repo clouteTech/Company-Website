@@ -18,7 +18,7 @@ import copy from "@/content/services.json";
 
 type Feature = Service["grid"]["features"][number];
 
-const SITE = "https://cloute.co.in";
+const SITE = "https://www.cloute.co.in";
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /** Renders text with inline links written as [anchor](/path) — internal paths use Next links. */

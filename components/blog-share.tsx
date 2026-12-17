@@ -19,7 +19,7 @@ export function BlogShare({
   dark?: boolean;
   vertical?: boolean;
 }) {
-  const url = encodeURIComponent(`https://cloute.co.in/blogs/${slug}`);
+  const url = encodeURIComponent(`https://www.cloute.co.in/blogs/${slug}`);
   const text = encodeURIComponent(title);
   // Instagram has no web share dialog, so it opens the company profile.
   const instagram = socials.find((item) => item.network === "instagram")?.href ?? "https://www.instagram.com/";

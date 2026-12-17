@@ -94,7 +94,7 @@ export function RotatingImage({
           key={image.src}
           ref={i === 0 ? first : undefined}
           src={image}
-          alt={i === 0 ? alt : ""}
+          alt={alt}
           preload={i === 0 ? preload : undefined}
           loading={i === 0 ? undefined : "lazy"}
           style={{ ...style, opacity: i === active ? 1 : 0, transition: "opacity 1800ms ease-in-out" }}
