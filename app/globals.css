@@ -19762,6 +19762,75 @@ body {
   animation: lps-sweep 5s ease-in-out infinite;
 }
 
+/* Rings that burst out behind each logo, in step with the logo cycle. */
+.lps-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lps-ring 3.4s ease-out infinite;
+  animation-delay: calc(var(--r) * 0.5s);
+}
+
+@keyframes lps-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.4);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* Two short streaks of light that travel round the screen's edge. */
+.lps-edge {
+  fill: none;
+  stroke: #e0f2fe;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 14 36;
+  animation: lps-edge 6s linear infinite;
+}
+
+.lps-edge-glow {
+  stroke: #38bdf8;
+  stroke-width: 12;
+  opacity: 0.45;
+}
+
+@keyframes lps-edge {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Service icons lifting off the screen and fading out. */
+.lps-float {
+  opacity: 0;
+  animation: lps-float 7.5s ease-out infinite;
+  animation-delay: calc(var(--f) * 1.5s);
+}
+
+@keyframes lps-float {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) scale(0.85);
+  }
+}
+
 @keyframes lps-wall {
   from {
     transform: translate(-40px, -20px) scale(1);
@@ -20351,15 +20420,24 @@ body {
   .hc-slot { margin-left: 0; }
 }
 
-/* Hero orbit on phones: a rounder, taller circle so cards sit apart, with names that fit. */
-@media (max-width: 639px) {
-  .hc { --s: clamp(4.6rem, 22vw, 6rem); --ry: calc(var(--s) * 1.5); }
-  .hc-card { padding: 0.15rem; }
-  .hc-card b { font-size: max(0.6875rem, calc(var(--s) * 0.13)); letter-spacing: -0.01em; }
+/* Phones and upright tablets: a true, untilted circle, sized from the screen, so nine cards never pile up. */
+@media (max-width: 1023px) and (min-height: 501px) {
+  .hc { --s: clamp(4.25rem, 20.5vw, 6.75rem); width: 100%; max-width: 34rem; height: auto; aspect-ratio: 1; margin-inline: auto; }
+  .hc-ring { --rx: calc(50cqw - var(--s) * 0.5 - 2px); --ry: var(--rx); }
+  .hc-card {
+    width: var(--s);
+    height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    padding: 0.15rem;
+    scale: 1;
+  }
+  .hc-card b { font-size: max(0.625rem, calc(var(--s) * 0.128)); letter-spacing: -0.02em; }
+  .hc-rings { width: calc(var(--rx) * 1.25); transform: translate(-50%, -50%); }
 }
-/* Tablets held upright. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .hc { --s: 7.25rem; --ry: calc(var(--s) * 1.15); }
+/* Phones held sideways: a low, wide orbit that fits the short screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hc { --s: 4.25rem; --ry: calc(var(--s) * 1.25); }
+  .hc-card b { font-size: 0.625rem; }
 }
 /* Tablets held sideways and small laptops. */
 @media (min-width: 1024px) and (max-width: 1279px) {

@@ -13,10 +13,15 @@ import { logos } from "./brand-logos";
  * (the six marks in brand-logos.tsx plus Canon as text).
  */
 
+// The display's four corners in photo pixels (top-left, top-right, bottom-right, bottom-left). The
+// screen is seen in perspective, so the clip uses these exactly; the matrix only places the artwork,
+// which bleeds past W x H so it fills the whole clip.
+const DISPLAY = "817,278 1187,329 1144,589 776,519";
+const BLEED = 60;
 // Screen size in its own units, and the matrix that maps it onto the laptop's screen in the photo.
 const W = 860;
 const H = 600;
-const SCREEN = "matrix(0.45 0.0535 -0.075 0.4467 809 279)";
+const SCREEN = "matrix(0.4285 0.0692 -0.0692 0.4158 817.5 274.25)";
 const LOGO_UNIT = 360;
 
 const marks = logos.map((logo) => {
@@ -42,6 +47,14 @@ const chips = [
   { x: 470, y: 330, text: copy.laptopShowcase.chip1 },
   { x: 440, y: 455, text: copy.laptopShowcase.chip2 },
   { x: 1000, y: 735, text: copy.laptopShowcase.chip3 },
+];
+// Service icons that lift off the screen one after another (start positions in photo pixels).
+const floats = [
+  { x: 850, y: 270, d: "M-13 -4a19 19 0 0 1 26 0M-8 3a12 12 0 0 1 16 0M0 10h.1" }, // Wi-Fi
+  { x: 1150, y: 305, d: "M-8 10h17a7 7 0 0 0 1-14a11 11 0 0 0-21-1a8 8 0 0 0 3 15z" }, // cloud
+  { x: 960, y: 260, d: "M0-13l12 5v7c0 8-5 12-12 15c-7-3-12-7-12-15v-7zM-5 0l4 4l7-8" }, // shield
+  { x: 790, y: 345, d: "M-12-11h24v9h-24zM-12 3h24v9h-24zM-7-6.5h.1M-7 7.5h.1" }, // server
+  { x: 1065, y: 275, d: "M-7-8l-8 8l8 8M7-8l8 8l-8 8M3-12l-6 24" }, // code
 ];
 // Steam wisps rising from the coffee cup.
 const steam = [1284, 1306, 1328];
@@ -88,7 +101,7 @@ export function LaptopShowcase({ className = "" }: { className?: string }) {
               <feGaussianBlur stdDeviation="4" />
             </filter>
             <clipPath id="lps-clip">
-              <rect x="28" y="0" width={W - 56} height={H - 38} rx="14" />
+              <polygon points={DISPLAY} />
             </clipPath>
           </defs>
 
@@ -113,14 +126,18 @@ export function LaptopShowcase({ className = "" }: { className?: string }) {
             />
           ))}
 
-          <g transform={SCREEN} style={{ "--n": count } as CSSProperties}>
-            <rect width={W} height={H} rx="18" fill="#04060c" />
-            <g clipPath="url(#lps-clip)">
-              <rect width={W} height={H} fill="url(#lps-base)" />
+          {/* The photo keeps its own bezel; only the display inside it is painted over. */}
+          <g clipPath="url(#lps-clip)">
+            <g transform={SCREEN} style={{ "--n": count } as CSSProperties}>
+              <rect x={-BLEED} y={-BLEED} width={W + BLEED * 2} height={H + BLEED * 2} fill="url(#lps-base)" />
               <g className="lps-wall">
                 <rect x="-200" y="-200" width={W + 400} height={H + 400} fill="url(#lps-a)" />
                 <rect x="-200" y="-200" width={W + 400} height={H + 400} fill="url(#lps-b)" />
               </g>
+
+              {[0, 1].map((i) => (
+                <circle key={i} className="lps-ring" cx={W / 2} cy={H / 2 - 20} r="190" fill="none" stroke="#c7d2fe" strokeWidth="5" style={{ "--r": i } as CSSProperties} />
+              ))}
 
               {marks.map((mark, i) => (
                 <g key={mark.name} className="lps-logo" style={{ "--i": i, "--brand": mark.color } as CSSProperties}>
@@ -138,9 +155,22 @@ export function LaptopShowcase({ className = "" }: { className?: string }) {
               </g>
 
               <rect className="lps-scan" x="0" y="-20" width={W} height="16" fill="url(#lps-shaft)" />
-              <rect className="lps-glare" x="-300" width="300" height={H} fill="url(#lps-glare)" />
+              <rect className="lps-glare" x="-300" y={-BLEED} width="300" height={H + BLEED * 2} fill="url(#lps-glare)" />
             </g>
           </g>
+
+          {/* A light running round the edge of the screen. */}
+          <polygon className="lps-edge lps-edge-glow" points={DISPLAY} pathLength={100} />
+          <polygon className="lps-edge" points={DISPLAY} pathLength={100} />
+
+          {floats.map((float, i) => (
+            <g key={float.d} transform={`translate(${float.x} ${float.y})`}>
+              <g className="lps-float" style={{ "--f": i } as CSSProperties}>
+                <circle r="30" fill="#0b1b3a" fillOpacity="0.85" stroke="#7dd3fc" strokeWidth="2.5" />
+                <path d={float.d} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            </g>
+          ))}
 
           {/* Typing lights on the keyboard and the webcam's "on" light. */}
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
