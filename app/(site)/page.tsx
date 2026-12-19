@@ -385,10 +385,10 @@ export default function HomePage() {
           <h1 className="text-hero relative mt-6 max-w-5xl">
             <TypeText text={cms.site.HomePage.text02_best_it_software_and} highlight={["Software", "Hardware"]} flourish delay={200} speed={40} />
           </h1>
-          <p
+          <h2
             className="hero-in mt-6 max-w-2xl text-[clamp(1.0625rem,1rem+0.4vw,1.25rem)] leading-snug font-medium text-white/90"
             style={stagger(4)}
-          >{cms.site.HomePage.text03_one_partner_for_the}</p>
+          >{cms.site.HomePage.text03_one_partner_for_the}</h2>
         </div>
 
         <div className="shell flex flex-col items-center gap-9 pt-4 pb-10 sm:pb-14 lg:flex-row lg:items-center lg:justify-between">
