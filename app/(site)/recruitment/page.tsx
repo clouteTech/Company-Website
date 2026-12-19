@@ -18,11 +18,13 @@ import type { CSSProperties } from "react";
 import { CtaBand, IconBadge, LightHero, Marquee, MediaFrame, SectionHeading, stagger } from "@/components/sections";
 import { TalentMatch } from "@/components/talent-match";
 import { SocialIcon } from "@/components/social-icon";
-import hiringSuccess from "@/public/images/hiring-success.jpg";
-import recruitment from "@/public/images/recruitment.jpg";
-import teamCollaboration from "@/public/images/team-collaboration.jpg";
-import teamPresentation from "@/public/images/team-presentation.jpg";
 import cms from "@/content/recruitment.json";
+import { siteImages } from "@/lib/images";
+
+const hiringSuccess = siteImages.recruitment.hiringSuccess;
+const recruitment = siteImages.recruitment.recruitment;
+const teamCollaboration = siteImages.recruitment.teamCollaboration;
+const teamPresentation = siteImages.recruitment.teamPresentation;
 
 export const metadata: Metadata = cms.recruitment.metadata;
 

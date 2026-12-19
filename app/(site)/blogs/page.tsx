@@ -7,7 +7,9 @@ import { BlogExplorer } from "@/components/blog-explorer";
 import { CtaBand, PageHero, SplitText } from "@/components/sections";
 import { TrendingShowcase } from "@/components/trending-showcase";
 import copy from "@/content/blogs.json";
-import globalNetwork from "@/public/images/global-network.jpg";
+import { siteImages } from "@/lib/images";
+
+const globalNetwork = siteImages.blogList.globalNetwork;
 
 export const metadata: Metadata = copy.metadata;
 

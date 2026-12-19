@@ -71,21 +71,23 @@ import { ServiceSlider } from "@/components/service-slider";
 import { homeFaqs } from "@/lib/faqs";
 import { SITE_NAME } from "@/lib/seo";
 import { company, serviceLinks } from "@/lib/site";
-import blueprint from "@/public/images/blueprint.jpg";
-import clientMeeting from "@/public/images/client-meeting.jpg";
-import cloudComputing from "@/public/images/cloud-computing.jpg";
-import dataCenter from "@/public/images/data-center.jpg";
-import globalNetwork from "@/public/images/global-network.jpg";
-import itHardware from "@/public/images/it-hardware.jpg";
-import itSupport from "@/public/images/it-support.jpg";
-import heroPoster from "@/public/images/it-team-poster.jpg";
-import laptopGlow from "@/public/images/laptop-glow.jpg";
-import recruitment from "@/public/images/recruitment.jpg";
-import teamCollaboration from "@/public/images/team-collaboration-wide.jpg";
-import teamPresentation from "@/public/images/team-presentation.jpg";
-import teamWorkshop from "@/public/images/team-workshop.jpg";
-import workstation from "@/public/images/workstation.jpg";
 import cms from "@/content/homepage.json";
+import { siteImages } from "@/lib/images";
+
+const blueprint = siteImages.home.blueprint;
+const clientMeeting = siteImages.home.clientMeeting;
+const cloudComputing = siteImages.home.cloudComputing;
+const dataCenter = siteImages.home.dataCenter;
+const globalNetwork = siteImages.home.globalNetwork;
+const itHardware = siteImages.home.itHardware;
+const itSupport = siteImages.home.itSupport;
+const heroPoster = siteImages.home.heroPoster;
+const laptopGlow = siteImages.home.laptopGlow;
+const recruitment = siteImages.home.recruitment;
+const teamCollaboration = siteImages.home.teamCollaboration;
+const teamPresentation = siteImages.home.teamPresentation;
+const teamWorkshop = siteImages.home.teamWorkshop;
+const workstation = siteImages.home.workstation;
 
 export const metadata: Metadata = {
   ...cms.site.metadata,

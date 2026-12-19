@@ -19,8 +19,10 @@ import {
   SecurityRadar,
 } from "@/components/tech-diagrams";
 import { company } from "@/lib/site";
-import globalNetwork from "@/public/images/global-network.jpg";
 import cms from "@/content/solutions.json";
+import { siteImages } from "@/lib/images";
+
+const globalNetwork = siteImages.technology.globalNetwork;
 
 export const metadata: Metadata = cms.technology.metadata;
 

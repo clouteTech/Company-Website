@@ -21,10 +21,12 @@ import { CopyEmail, OpenStatus } from "@/components/contact-extras";
 import { ContactForm } from "@/components/contact-form";
 import { CtaBand, IconBadge, MediaFrame, PageHero, SectionHeading, stagger } from "@/components/sections";
 import { company } from "@/lib/site";
-import clientMeeting from "@/public/images/client-meeting.jpg";
-import officeInterior from "@/public/images/office-interior.jpg";
-import teamCollaboration from "@/public/images/team-collaboration.jpg";
 import cms from "@/content/contact.json";
+import { siteImages } from "@/lib/images";
+
+const clientMeeting = siteImages.contact.clientMeeting;
+const officeInterior = siteImages.contact.officeInterior;
+const teamCollaboration = siteImages.contact.teamCollaboration;
 
 export const metadata: Metadata = cms.contact.metadata;
 

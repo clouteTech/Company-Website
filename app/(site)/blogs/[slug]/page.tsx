@@ -13,7 +13,9 @@ import { breadcrumbJsonLd, ORG_ID, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { company, serviceLinks, socials } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import copy from "@/content/blogs.json";
-import globalNetwork from "@/public/images/global-network.jpg";
+import { siteImages } from "@/lib/images";
+
+const globalNetwork = siteImages.blogArticle.globalNetwork;
 
 type Params = { slug: string };
 

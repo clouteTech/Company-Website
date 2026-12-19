@@ -3,20 +3,22 @@
 // confirmed, the card shows only what the logo itself says (no location).
 import type { StaticImageData } from "next/image";
 
-import almatar from "@/public/images/clients/almatar.jpg";
-import apd from "@/public/images/clients/apd.jpg";
-import apeiron from "@/public/images/clients/apeiron.jpg";
-import baliga from "@/public/images/clients/baliga.jpg";
-import envision from "@/public/images/clients/envision-energy.jpg";
-import firstSystems from "@/public/images/clients/first-systems.jpg";
-import grdCollege from "@/public/images/clients/grd-college.jpg";
-import greenAgroPack from "@/public/images/clients/green-agro-pack.jpg";
-import ksmTraders from "@/public/images/clients/ksm-traders.jpg";
-import moveInSync from "@/public/images/clients/moveinsync.jpg";
-import shapoorji from "@/public/images/clients/shapoorji-pallonji.svg";
-import trolex from "@/public/images/clients/trolex.jpg";
-import yoti from "@/public/images/clients/yoti.jpg";
 import copy from "@/content/common.json";
+import { siteImages } from "@/lib/images";
+
+const almatar = siteImages.clientLogos.almatar;
+const apd = siteImages.clientLogos.apd;
+const apeiron = siteImages.clientLogos.apeiron;
+const baliga = siteImages.clientLogos.baliga;
+const envision = siteImages.clientLogos.envision;
+const firstSystems = siteImages.clientLogos.firstSystems;
+const grdCollege = siteImages.clientLogos.grdCollege;
+const greenAgroPack = siteImages.clientLogos.greenAgroPack;
+const ksmTraders = siteImages.clientLogos.ksmTraders;
+const moveInSync = siteImages.clientLogos.moveInSync;
+const shapoorji = siteImages.clientLogos.shapoorji;
+const trolex = siteImages.clientLogos.trolex;
+const yoti = siteImages.clientLogos.yoti;
 
 export interface Client {
   name: string;

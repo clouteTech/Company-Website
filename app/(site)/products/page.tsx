@@ -33,10 +33,12 @@ import {
 import { brandLogos } from "@/components/brand-logos";
 import { ClientsSection } from "@/components/clients-section";
 import { productFaqs } from "@/lib/faqs";
-import dataCenter from "@/public/images/data-center.jpg";
-import hardwareLineup from "@/public/images/hardware-lineup.jpg";
-import softwareDashboard from "@/public/images/software-dashboard.jpg";
 import cms from "@/content/products.json";
+import { siteImages } from "@/lib/images";
+
+const dataCenter = siteImages.products.dataCenter;
+const hardwareLineup = siteImages.products.hardwareLineup;
+const softwareDashboard = siteImages.products.softwareDashboard;
 
 export const metadata: Metadata = cms.products.metadata;
 

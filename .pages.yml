@@ -1,0 +1,444 @@
+# Online editor (https://app.pagescms.org). See docs/IMAGES.md.
+media:
+  - name: images
+    label: All pictures
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: random
+
+content:
+  - name: page-images
+    label: Page pictures
+    type: file
+    path: content/images.json
+    fields:
+      - name: home
+        label: "Home"
+        type: object
+        fields:
+          - { name: blueprint, label: "Blueprint", type: image }
+          - { name: clientMeeting, label: "Client Meeting", type: image }
+          - { name: cloudComputing, label: "Cloud Computing", type: image }
+          - { name: dataCenter, label: "Data Center", type: image }
+          - { name: globalNetwork, label: "Global Network", type: image }
+          - { name: itHardware, label: "It Hardware", type: image }
+          - { name: itSupport, label: "It Support", type: image }
+          - { name: heroPoster, label: "Hero Poster", type: image }
+          - { name: laptopGlow, label: "Laptop Glow", type: image }
+          - { name: recruitment, label: "Recruitment", type: image }
+          - { name: teamCollaboration, label: "Team Collaboration", type: image }
+          - { name: teamPresentation, label: "Team Presentation", type: image }
+          - { name: teamWorkshop, label: "Team Workshop", type: image }
+          - { name: workstation, label: "Workstation", type: image }
+      - name: aboutUs
+        label: "About Us"
+        type: object
+        fields:
+          - { name: companyImage, label: "Company Image", type: image }
+          - { name: mission, label: "Mission", type: image }
+          - { name: officeInterior, label: "Office Interior", type: image }
+          - { name: skyline, label: "Skyline", type: image }
+          - { name: teamCollaboration, label: "Team Collaboration", type: image }
+          - { name: vision, label: "Vision", type: image }
+      - name: leadershipPhotos
+        label: "Leadership Photos"
+        type: object
+        fields:
+          - { name: anand, label: "Anand", type: image }
+          - { name: govindraj, label: "Govindraj", type: image }
+          - { name: navin, label: "Navin", type: image }
+          - { name: premkumar, label: "Premkumar", type: image }
+          - { name: sampathkumaran, label: "Sampathkumaran", type: image }
+          - { name: suresh, label: "Suresh", type: image }
+      - name: contact
+        label: "Contact"
+        type: object
+        fields:
+          - { name: clientMeeting, label: "Client Meeting", type: image }
+          - { name: officeInterior, label: "Office Interior", type: image }
+          - { name: teamCollaboration, label: "Team Collaboration", type: image }
+      - name: products
+        label: "Products"
+        type: object
+        fields:
+          - { name: dataCenter, label: "Data Center", type: image }
+          - { name: hardwareLineup, label: "Hardware Lineup", type: image }
+          - { name: softwareDashboard, label: "Software Dashboard", type: image }
+      - name: recruitment
+        label: "Recruitment"
+        type: object
+        fields:
+          - { name: hiringSuccess, label: "Hiring Success", type: image }
+          - { name: recruitment, label: "Recruitment", type: image }
+          - { name: teamCollaboration, label: "Team Collaboration", type: image }
+          - { name: teamPresentation, label: "Team Presentation", type: image }
+      - name: technology
+        label: "Technology"
+        type: object
+        fields:
+          - { name: globalNetwork, label: "Global Network", type: image }
+      - name: blogList
+        label: "Blog List"
+        type: object
+        fields:
+          - { name: globalNetwork, label: "Global Network", type: image }
+      - name: blogArticle
+        label: "Blog Article"
+        type: object
+        fields:
+          - { name: globalNetwork, label: "Global Network", type: image }
+      - name: servicePages
+        label: "Service Pages"
+        type: object
+        fields:
+          - { name: cloudComputing, label: "Cloud Computing", type: image }
+          - { name: cybersecurity, label: "Cybersecurity", type: image }
+          - { name: developerDesk, label: "Developer Desk", type: image }
+          - { name: itSupport, label: "It Support", type: image }
+          - { name: managedIt, label: "Managed It", type: image }
+          - { name: teamPresentation, label: "Team Presentation", type: image }
+          - { name: serverRacks, label: "Server Racks", type: image }
+      - name: serviceCards
+        label: "Service Cards"
+        type: object
+        fields:
+          - { name: codeScreen, label: "Code Screen", type: image }
+          - { name: cyberCircuit, label: "Cyber Circuit", type: image }
+          - { name: globalNetwork, label: "Global Network", type: image }
+          - { name: helpdesk, label: "Helpdesk", type: image }
+          - { name: itEngineer, label: "It Engineer", type: image }
+          - { name: patchPanel, label: "Patch Panel", type: image }
+          - { name: recruitmentPhoto, label: "Recruitment Photo", type: image }
+          - { name: softwareDashboard, label: "Software Dashboard", type: image }
+      - name: clientLogos
+        label: "Client Logos"
+        type: object
+        fields:
+          - { name: almatar, label: "Almatar", type: image }
+          - { name: apd, label: "Apd", type: image }
+          - { name: apeiron, label: "Apeiron", type: image }
+          - { name: baliga, label: "Baliga", type: image }
+          - { name: envision, label: "Envision", type: image }
+          - { name: firstSystems, label: "First Systems", type: image }
+          - { name: grdCollege, label: "Grd College", type: image }
+          - { name: greenAgroPack, label: "Green Agro Pack", type: image }
+          - { name: ksmTraders, label: "Ksm Traders", type: image }
+          - { name: moveInSync, label: "Move In Sync", type: image }
+          - { name: shapoorji, label: "Shapoorji", type: image }
+          - { name: trolex, label: "Trolex", type: image }
+          - { name: yoti, label: "Yoti", type: image }
+      - name: servicesMenu
+        label: "Services Menu"
+        type: object
+        fields:
+          - { name: networkingAndInfrastructure1, label: "Networking And Infrastructure 1", type: image }
+          - { name: networkingAndInfrastructure2, label: "Networking And Infrastructure 2", type: image }
+          - { name: networkingAndInfrastructure3, label: "Networking And Infrastructure 3", type: image }
+          - { name: networkingAndInfrastructure4, label: "Networking And Infrastructure 4", type: image }
+          - { name: softwareDevelopmentServices1, label: "Software Development Services 1", type: image }
+          - { name: softwareDevelopmentServices2, label: "Software Development Services 2", type: image }
+          - { name: softwareDevelopmentServices3, label: "Software Development Services 3", type: image }
+          - { name: softwareDevelopmentServices4, label: "Software Development Services 4", type: image }
+          - { name: itSupportAndHelpdesk1, label: "It Support And Helpdesk 1", type: image }
+          - { name: itSupportAndHelpdesk2, label: "It Support And Helpdesk 2", type: image }
+          - { name: itSupportAndHelpdesk3, label: "It Support And Helpdesk 3", type: image }
+          - { name: itSupportAndHelpdesk4, label: "It Support And Helpdesk 4", type: image }
+          - { name: managedItServices1, label: "Managed It Services 1", type: image }
+          - { name: managedItServices2, label: "Managed It Services 2", type: image }
+          - { name: managedItServices3, label: "Managed It Services 3", type: image }
+          - { name: managedItServices4, label: "Managed It Services 4", type: image }
+          - { name: cybersecurityServices1, label: "Cybersecurity Services 1", type: image }
+          - { name: cybersecurityServices2, label: "Cybersecurity Services 2", type: image }
+          - { name: cybersecurityServices3, label: "Cybersecurity Services 3", type: image }
+          - { name: cybersecurityServices4, label: "Cybersecurity Services 4", type: image }
+          - { name: cloudServices1, label: "Cloud Services 1", type: image }
+          - { name: cloudServices2, label: "Cloud Services 2", type: image }
+          - { name: cloudServices3, label: "Cloud Services 3", type: image }
+          - { name: cloudServices4, label: "Cloud Services 4", type: image }
+          - { name: digitalMarketingServices1, label: "Digital Marketing Services 1", type: image }
+          - { name: digitalMarketingServices2, label: "Digital Marketing Services 2", type: image }
+          - { name: digitalMarketingServices3, label: "Digital Marketing Services 3", type: image }
+          - { name: digitalMarketingServices4, label: "Digital Marketing Services 4", type: image }
+          - { name: recruitment1, label: "Recruitment 1", type: image }
+          - { name: recruitment2, label: "Recruitment 2", type: image }
+          - { name: recruitment3, label: "Recruitment 3", type: image }
+          - { name: recruitment4, label: "Recruitment 4", type: image }
+      - name: aboutServiceCube
+        label: "About Service Cube"
+        type: object
+        fields:
+          - { name: pyramidNetworkingAndInfrastructure, label: "Pyramid Networking And Infrastructure", type: image }
+          - { name: pyramidSoftwareDevelopmentServices, label: "Pyramid Software Development Services", type: image }
+          - { name: pyramidItSupportAndHelpdesk, label: "Pyramid It Support And Helpdesk", type: image }
+          - { name: pyramidManagedItServices, label: "Pyramid Managed It Services", type: image }
+          - { name: pyramidCybersecurityServices, label: "Pyramid Cybersecurity Services", type: image }
+          - { name: pyramidCloudServices, label: "Pyramid Cloud Services", type: image }
+          - { name: pyramidDigitalMarketingServices, label: "Pyramid Digital Marketing Services", type: image }
+          - { name: pyramidRecruitment, label: "Pyramid Recruitment", type: image }
+
+  - name: blogs
+    label: Blog posts and pictures
+    type: file
+    path: content/blogs.json
+    fields:
+      - name: "metadata"
+        label: "Metadata"
+        type: object
+        fields:
+          - name: "title"
+            label: "Title"
+            type: string
+          - name: "description"
+            label: "Description"
+            type: text
+          - name: "alternates"
+            label: "Alternates"
+            type: object
+            fields:
+              - name: "canonical"
+                label: "Canonical"
+                type: string
+      - name: "page"
+        label: "Page"
+        type: object
+        fields:
+          - name: "crumb"
+            label: "Crumb"
+            type: string
+          - name: "title"
+            label: "Title"
+            type: string
+          - name: "readMore"
+            label: "Read More"
+            type: string
+          - name: "backToBlogs"
+            label: "Back To Blogs"
+            type: string
+          - name: "shareLabel"
+            label: "Share Label"
+            type: string
+          - name: "relatedTitle"
+            label: "Related Title"
+            type: string
+          - name: "ctaTitle"
+            label: "Cta Title"
+            type: string
+          - name: "ctaText"
+            label: "Cta Text"
+            type: string
+          - name: "tagline"
+            label: "Tagline"
+            type: text
+          - name: "heroCta"
+            label: "Hero Cta"
+            type: string
+          - name: "trendingEyebrow"
+            label: "Trending Eyebrow"
+            type: string
+          - name: "trendingTitle"
+            label: "Trending Title"
+            type: string
+          - name: "hotLabel"
+            label: "Hot Label"
+            type: string
+          - name: "moreEyebrow"
+            label: "More Eyebrow"
+            type: string
+          - name: "latestEyebrow"
+            label: "Latest Eyebrow"
+            type: string
+          - name: "latestTitle"
+            label: "Latest Title"
+            type: string
+          - name: "searchTitle"
+            label: "Search Title"
+            type: string
+          - name: "searchPlaceholder"
+            label: "Search Placeholder"
+            type: string
+          - name: "searchButton"
+            label: "Search Button"
+            type: string
+          - name: "allLabel"
+            label: "All Label"
+            type: string
+          - name: "topicsTitle"
+            label: "Topics Title"
+            type: string
+          - name: "aboutTitle"
+            label: "About Title"
+            type: string
+          - name: "aboutText"
+            label: "About Text"
+            type: text
+          - name: "helpTitle"
+            label: "Help Title"
+            type: string
+          - name: "helpText"
+            label: "Help Text"
+            type: string
+          - name: "helpCta"
+            label: "Help Cta"
+            type: string
+          - name: "noResults"
+            label: "No Results"
+            type: string
+          - name: "articleCount"
+            label: "Article Count"
+            type: string
+          - name: "publishedLabel"
+            label: "Published Label"
+            type: string
+          - name: "topicLabel"
+            label: "Topic Label"
+            type: string
+          - name: "readTimeLabel"
+            label: "Read Time Label"
+            type: string
+          - name: "minRead"
+            label: "Min Read"
+            type: string
+          - name: "fullTitle"
+            label: "Full Title"
+            type: string
+          - name: "fullText"
+            label: "Full Text"
+            type: text
+          - name: "fullCta"
+            label: "Full Cta"
+            type: string
+          - name: "newerLabel"
+            label: "Newer Label"
+            type: string
+          - name: "olderLabel"
+            label: "Older Label"
+            type: string
+          - name: "shareArticle"
+            label: "Share Article"
+            type: string
+          - name: "relatedEyebrow"
+            label: "Related Eyebrow"
+            type: string
+          - name: "tocTitle"
+            label: "Toc Title"
+            type: string
+          - name: "authorEyebrow"
+            label: "Author Eyebrow"
+            type: string
+          - name: "authorName"
+            label: "Author Name"
+            type: string
+          - name: "authorRole"
+            label: "Author Role"
+            type: string
+          - name: "authorText"
+            label: "Author Text"
+            type: text
+          - name: "authorCta"
+            label: "Author Cta"
+            type: string
+          - name: "waTitle"
+            label: "Wa Title"
+            type: string
+          - name: "waText"
+            label: "Wa Text"
+            type: text
+          - name: "waCta"
+            label: "Wa Cta"
+            type: string
+          - name: "waMessage"
+            label: "Wa Message"
+            type: string
+          - name: "waMessageEnd"
+            label: "Wa Message End"
+            type: string
+          - name: "servicesEyebrow"
+            label: "Services Eyebrow"
+            type: string
+          - name: "servicesTitle"
+            label: "Services Title"
+            type: string
+          - name: "servicesText"
+            label: "Services Text"
+            type: string
+          - name: "servicesCta"
+            label: "Services Cta"
+            type: string
+          - name: "trendingHint"
+            label: "Trending Hint"
+            type: string
+          - name: "trendingTabs"
+            label: "Trending Tabs"
+            type: string
+      - name: "posts"
+        label: "Posts"
+        list: true
+        type: object
+        fields:
+          - name: "slug"
+            label: "Slug"
+            type: string
+          - name: "date"
+            label: "Date"
+            type: string
+          - name: "isoDate"
+            label: "Iso Date"
+            type: string
+          - name: "title"
+            label: "Title"
+            type: text
+          - name: "excerpt"
+            label: "Excerpt"
+            type: text
+          - name: "body"
+            label: "Body"
+            list: true
+            type: text
+          - name: "image"
+            label: "Image"
+            type: image
+          - name: "imageAlt"
+            label: "Image Alt"
+            type: text
+          - name: "category"
+            label: "Category"
+            type: string
+          - name: "trending"
+            label: "Trending"
+            type: boolean
+          - name: "imageCredit"
+            label: "Image Credit"
+            type: string
+      - name: "categoryServices"
+        label: "Category Services"
+        type: object
+        fields:
+          - name: "AI & Automation"
+            label: "AI & Automation"
+            list: true
+            type: string
+          - name: "Software"
+            label: "Software"
+            list: true
+            type: string
+          - name: "Digital Marketing"
+            label: "Digital Marketing"
+            list: true
+            type: string
+          - name: "Hiring & Recruitment"
+            label: "Hiring & Recruitment"
+            list: true
+            type: string
+          - name: "Cybersecurity"
+            label: "Cybersecurity"
+            list: true
+            type: string
+          - name: "Cloud & Infrastructure"
+            label: "Cloud & Infrastructure"
+            list: true
+            type: string
+          - name: "IT Services"
+            label: "IT Services"
+            list: true
+            type: string

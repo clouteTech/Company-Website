@@ -6,17 +6,18 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import cloudComputing from "@/public/images/cloud-computing.jpg";
-import cybersecurity from "@/public/images/cybersecurity.png";
-import developerDesk from "@/public/images/developer-desk.jpg";
-import itSupport from "@/public/images/it-support.jpg";
-import managedIt from "@/public/images/managed-it-services.jpg";
-import teamPresentation from "@/public/images/team-presentation.jpg";
-import serverRacks from "@/public/images/server-racks.jpg";
-
 import { company } from "./site";
 import type { Faq } from "./types";
 import cms from "@/content/services.json";
+import { siteImages } from "@/lib/images";
+
+const cloudComputing = siteImages.servicePages.cloudComputing;
+const cybersecurity = siteImages.servicePages.cybersecurity;
+const developerDesk = siteImages.servicePages.developerDesk;
+const itSupport = siteImages.servicePages.itSupport;
+const managedIt = siteImages.servicePages.managedIt;
+const teamPresentation = siteImages.servicePages.teamPresentation;
+const serverRacks = siteImages.servicePages.serverRacks;
 
 export type ServiceSlug =
   | "networking-and-infrastructure"

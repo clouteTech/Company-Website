@@ -12,15 +12,17 @@ import {
 } from "lucide-react";
 import type { StaticImageData } from "next/image";
 
-import codeScreen from "@/public/images/code-screen.jpg";
-import cyberCircuit from "@/public/images/cyber-circuit.jpg";
-import globalNetwork from "@/public/images/global-network.jpg";
-import helpdesk from "@/public/images/helpdesk.jpg";
-import itEngineer from "@/public/images/it-engineer.jpg";
-import patchPanel from "@/public/images/patch-panel.jpg";
-import recruitmentPhoto from "@/public/images/recruitment.jpg";
-import softwareDashboard from "@/public/images/software-dashboard.jpg";
 import copy from "@/content/common.json";
+import { siteImages } from "@/lib/images";
+
+const codeScreen = siteImages.serviceCards.codeScreen;
+const cyberCircuit = siteImages.serviceCards.cyberCircuit;
+const globalNetwork = siteImages.serviceCards.globalNetwork;
+const helpdesk = siteImages.serviceCards.helpdesk;
+const itEngineer = siteImages.serviceCards.itEngineer;
+const patchPanel = siteImages.serviceCards.patchPanel;
+const recruitmentPhoto = siteImages.serviceCards.recruitmentPhoto;
+const softwareDashboard = siteImages.serviceCards.softwareDashboard;
 
 export const company = {
   name: copy.site.company.name,

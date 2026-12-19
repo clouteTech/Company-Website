@@ -2,6 +2,10 @@
 
 The Cloute Technologies company site, migrated from the static HTML site in `../../Cloute-main` to Next.js (App Router, TypeScript, Tailwind CSS 4).
 
+## Changing pictures
+
+Every page picture is listed in `content/images.json`; see [docs/IMAGES.md](docs/IMAGES.md).
+
 ## Run locally
 
 ```bash

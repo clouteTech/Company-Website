@@ -1,0 +1,137 @@
+{
+  "home": {
+    "blueprint": "/images/blueprint.jpg",
+    "clientMeeting": "/images/client-meeting.jpg",
+    "cloudComputing": "/images/cloud-computing.jpg",
+    "dataCenter": "/images/data-center.jpg",
+    "globalNetwork": "/images/global-network.jpg",
+    "itHardware": "/images/it-hardware.jpg",
+    "itSupport": "/images/it-support.jpg",
+    "heroPoster": "/images/it-team-poster.jpg",
+    "laptopGlow": "/images/laptop-glow.jpg",
+    "recruitment": "/images/recruitment.jpg",
+    "teamCollaboration": "/images/team-collaboration-wide.jpg",
+    "teamPresentation": "/images/team-presentation.jpg",
+    "teamWorkshop": "/images/team-workshop.jpg",
+    "workstation": "/images/workstation.jpg"
+  },
+  "aboutUs": {
+    "companyImage": "/images/company.jpg",
+    "mission": "/images/mission.jpg",
+    "officeInterior": "/images/office-interior.jpg",
+    "skyline": "/images/skyline.jpg",
+    "teamCollaboration": "/images/team-collaboration-wide.jpg",
+    "vision": "/images/vision.jpg"
+  },
+  "leadershipPhotos": {
+    "anand": "/images/leaders/anand-pattanshettar.png",
+    "govindraj": "/images/leaders/govindraj-krishnamurthy.png",
+    "navin": "/images/leaders/navin-kawal.png",
+    "premkumar": "/images/leaders/premkumar-gunasekaran.png",
+    "sampathkumaran": "/images/leaders/sampathkumaran.png",
+    "suresh": "/images/leaders/suresh-a-shan.png"
+  },
+  "contact": {
+    "clientMeeting": "/images/client-meeting.jpg",
+    "officeInterior": "/images/office-interior.jpg",
+    "teamCollaboration": "/images/team-collaboration.jpg"
+  },
+  "products": {
+    "dataCenter": "/images/data-center.jpg",
+    "hardwareLineup": "/images/hardware-lineup.jpg",
+    "softwareDashboard": "/images/software-dashboard.jpg"
+  },
+  "recruitment": {
+    "hiringSuccess": "/images/hiring-success.jpg",
+    "recruitment": "/images/recruitment.jpg",
+    "teamCollaboration": "/images/team-collaboration.jpg",
+    "teamPresentation": "/images/team-presentation.jpg"
+  },
+  "technology": {
+    "globalNetwork": "/images/global-network.jpg"
+  },
+  "blogList": {
+    "globalNetwork": "/images/global-network.jpg"
+  },
+  "blogArticle": {
+    "globalNetwork": "/images/global-network.jpg"
+  },
+  "servicePages": {
+    "cloudComputing": "/images/cloud-computing.jpg",
+    "cybersecurity": "/images/cybersecurity.png",
+    "developerDesk": "/images/developer-desk.jpg",
+    "itSupport": "/images/it-support.jpg",
+    "managedIt": "/images/managed-it-services.jpg",
+    "teamPresentation": "/images/team-presentation.jpg",
+    "serverRacks": "/images/server-racks.jpg"
+  },
+  "serviceCards": {
+    "codeScreen": "/images/code-screen.jpg",
+    "cyberCircuit": "/images/cyber-circuit.jpg",
+    "globalNetwork": "/images/global-network.jpg",
+    "helpdesk": "/images/helpdesk.jpg",
+    "itEngineer": "/images/it-engineer.jpg",
+    "patchPanel": "/images/patch-panel.jpg",
+    "recruitmentPhoto": "/images/recruitment.jpg",
+    "softwareDashboard": "/images/software-dashboard.jpg"
+  },
+  "clientLogos": {
+    "almatar": "/images/clients/almatar.jpg",
+    "apd": "/images/clients/apd.jpg",
+    "apeiron": "/images/clients/apeiron.jpg",
+    "baliga": "/images/clients/baliga.jpg",
+    "envision": "/images/clients/envision-energy.jpg",
+    "firstSystems": "/images/clients/first-systems.jpg",
+    "grdCollege": "/images/clients/grd-college.jpg",
+    "greenAgroPack": "/images/clients/green-agro-pack.jpg",
+    "ksmTraders": "/images/clients/ksm-traders.jpg",
+    "moveInSync": "/images/clients/moveinsync.jpg",
+    "shapoorji": "/images/clients/shapoorji-pallonji.svg",
+    "trolex": "/images/clients/trolex.jpg",
+    "yoti": "/images/clients/yoti.jpg"
+  },
+  "servicesMenu": {
+    "networkingAndInfrastructure1": "/images/menu/networking-and-infrastructure-1.jpg",
+    "networkingAndInfrastructure2": "/images/menu/networking-and-infrastructure-2.jpg",
+    "networkingAndInfrastructure3": "/images/menu/networking-and-infrastructure-3.jpg",
+    "networkingAndInfrastructure4": "/images/menu/networking-and-infrastructure-4.jpg",
+    "softwareDevelopmentServices1": "/images/menu/software-development-services-1.jpg",
+    "softwareDevelopmentServices2": "/images/menu/software-development-services-2.jpg",
+    "softwareDevelopmentServices3": "/images/menu/software-development-services-3.jpg",
+    "softwareDevelopmentServices4": "/images/menu/software-development-services-4.jpg",
+    "itSupportAndHelpdesk1": "/images/menu/it-support-and-helpdesk-1.jpg",
+    "itSupportAndHelpdesk2": "/images/menu/it-support-and-helpdesk-2.jpg",
+    "itSupportAndHelpdesk3": "/images/menu/it-support-and-helpdesk-3.jpg",
+    "itSupportAndHelpdesk4": "/images/menu/it-support-and-helpdesk-4.jpg",
+    "managedItServices1": "/images/menu/managed-it-services-1.jpg",
+    "managedItServices2": "/images/menu/managed-it-services-2.jpg",
+    "managedItServices3": "/images/menu/managed-it-services-3.jpg",
+    "managedItServices4": "/images/menu/managed-it-services-4.jpg",
+    "cybersecurityServices1": "/images/menu/cybersecurity-services-1.jpg",
+    "cybersecurityServices2": "/images/menu/cybersecurity-services-2.jpg",
+    "cybersecurityServices3": "/images/menu/cybersecurity-services-3.jpg",
+    "cybersecurityServices4": "/images/menu/cybersecurity-services-4.jpg",
+    "cloudServices1": "/images/menu/cloud-services-1.jpg",
+    "cloudServices2": "/images/menu/cloud-services-2.jpg",
+    "cloudServices3": "/images/menu/cloud-services-3.jpg",
+    "cloudServices4": "/images/menu/cloud-services-4.jpg",
+    "digitalMarketingServices1": "/images/menu/digital-marketing-services-1.jpg",
+    "digitalMarketingServices2": "/images/menu/digital-marketing-services-2.jpg",
+    "digitalMarketingServices3": "/images/menu/digital-marketing-services-3.jpg",
+    "digitalMarketingServices4": "/images/menu/digital-marketing-services-4.jpg",
+    "recruitment1": "/images/menu/recruitment-1.jpg",
+    "recruitment2": "/images/menu/recruitment-2.jpg",
+    "recruitment3": "/images/menu/recruitment-3.jpg",
+    "recruitment4": "/images/menu/recruitment-4.jpg"
+  },
+  "aboutServiceCube": {
+    "pyramidNetworkingAndInfrastructure": "/images/pyramid/networking-and-infrastructure.jpg",
+    "pyramidSoftwareDevelopmentServices": "/images/pyramid/software-development-services.jpg",
+    "pyramidItSupportAndHelpdesk": "/images/pyramid/it-support-and-helpdesk.jpg",
+    "pyramidManagedItServices": "/images/pyramid/managed-it-services.jpg",
+    "pyramidCybersecurityServices": "/images/pyramid/cybersecurity-services.jpg",
+    "pyramidCloudServices": "/images/pyramid/cloud-services.jpg",
+    "pyramidDigitalMarketingServices": "/images/pyramid/digital-marketing-services.jpg",
+    "pyramidRecruitment": "/images/pyramid/recruitment.jpg"
+  }
+}

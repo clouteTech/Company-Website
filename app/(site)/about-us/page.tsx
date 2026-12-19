@@ -44,19 +44,21 @@ import { pyramidImages } from "@/lib/pyramid-images";
 import { getService, type ServiceSlug } from "@/lib/services";
 import { company, serviceLinks } from "@/lib/site";
 import recruitmentCms from "@/content/recruitment.json";
-import companyImage from "@/public/images/company.jpg";
-import anand from "@/public/images/leaders/anand-pattanshettar.png";
-import govindraj from "@/public/images/leaders/govindraj-krishnamurthy.png";
-import navin from "@/public/images/leaders/navin-kawal.png";
-import premkumar from "@/public/images/leaders/premkumar-gunasekaran.png";
-import sampathkumaran from "@/public/images/leaders/sampathkumaran.png";
-import suresh from "@/public/images/leaders/suresh-a-shan.png";
-import mission from "@/public/images/mission.jpg";
-import officeInterior from "@/public/images/office-interior.jpg";
-import skyline from "@/public/images/skyline.jpg";
-import teamCollaboration from "@/public/images/team-collaboration-wide.jpg";
-import vision from "@/public/images/vision.jpg";
 import cms from "@/content/about.json";
+import { siteImages } from "@/lib/images";
+
+const companyImage = siteImages.aboutUs.companyImage;
+const anand = siteImages.leadershipPhotos.anand;
+const govindraj = siteImages.leadershipPhotos.govindraj;
+const navin = siteImages.leadershipPhotos.navin;
+const premkumar = siteImages.leadershipPhotos.premkumar;
+const sampathkumaran = siteImages.leadershipPhotos.sampathkumaran;
+const suresh = siteImages.leadershipPhotos.suresh;
+const mission = siteImages.aboutUs.mission;
+const officeInterior = siteImages.aboutUs.officeInterior;
+const skyline = siteImages.aboutUs.skyline;
+const teamCollaboration = siteImages.aboutUs.teamCollaboration;
+const vision = siteImages.aboutUs.vision;
 
 export const metadata: Metadata = cms.aboutUs.metadata;
 

@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { writeImageLibrary } from "./scripts/image-library.mjs";
+
+writeImageLibrary();
 
 // Pages from the original static site, so existing links and search results keep working.
 const legacyPages = [
